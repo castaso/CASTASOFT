@@ -1,0 +1,10 @@
+# Excluded from the Vercel deployment, kept in git.
+# worker/ is Cloudflare Worker source, not a web asset - without this it is
+# served in the clear at /worker/worker.js and /worker/wrangler.toml.
+worker/
+.herenow/
+.wrangler/
+vercel-upload/
+
+# Stale Google site-verification files for retired domains (ct.ws, xo.je).
+google*.html
