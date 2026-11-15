@@ -399,17 +399,32 @@
             </a>
 
             <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/50">
-                <a href="#home" class="nav-link hover:text-white">Home</a>
-                <a href="#products" class="nav-link hover:text-white">Products</a>
-                <a href="#services" class="nav-link hover:text-white">Services</a>
-                <a href="#logistics" class="nav-link hover:text-white">Logistics AI</a>
-                <a href="#about" class="nav-link hover:text-white">About Us</a>
+                <a href="#home" class="nav-link hover:text-white" data-i18n="nav:home">Home</a>
+                <a href="#products" class="nav-link hover:text-white" data-i18n="nav:products">Products</a>
+                <a href="#services" class="nav-link hover:text-white" data-i18n="nav:services">Services</a>
+                <a href="#logistics" class="nav-link hover:text-white" data-i18n="nav:logistics">Logistics AI</a>
+                <a href="#about" class="nav-link hover:text-white" data-i18n="nav:about">About Us</a>
             </div>
 
             <a href="#contact"
-                class="hidden md:block px-5 py-2 rounded-full border border-white/20 text-sm font-medium hover:bg-white hover:text-black transition-all">
+                class="hidden md:block px-5 py-2 rounded-full border border-white/20 text-sm font-medium hover:bg-white hover:text-black transition-all" data-i18n="nav:contact">
                 Contact Us
             </a>
+
+            <div class="lng relative" id="lng" style="margin-left:12px">
+                <button class="lng-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-xs font-medium text-white/70 hover:text-white hover:border-white/40 transition-all" id="lngBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch language">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="lngCur">ID</span>
+                    <svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                </button>
+                <div class="lng-dd absolute right-0 top-full mt-2 min-w-[140px] bg-[#1A1A1A] border border-white/14 rounded-lg shadow-xl overflow-hidden z-[200] opacity-0 scale-95 pointer-events-none transition-all duration-200" id="lngDd" style="transform-origin:top right">
+                    <div class="py-1">
+                        <div class="lng-opt px-4 py-2 text-xs cursor-pointer transition-colors text-white/65 hover:bg-white/6 hover:text-white" data-lang="id" role="option" tabindex="0"><span>Bahasa Indonesia</span></div>
+                        <div class="lng-opt px-4 py-2 text-xs cursor-pointer transition-colors text-white/65 hover:bg-white/6 hover:text-white" data-lang="en" role="option" tabindex="0"><span>English</span></div>
+                        <div class="lng-opt px-4 py-2 text-xs cursor-pointer transition-colors text-white/65 hover:bg-white/6 hover:text-white" data-lang="ja" role="option" tabindex="0"><span>日本語</span></div>
+                    </div>
+                </div>
+            </div>
 
             <button id="mobile-menu-btn" class="md:hidden text-white/80 p-2">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1162,9 +1177,9 @@
     <!-- Logistics Section -->
     <section id="logistics" class="py-24 px-6 max-w-7xl mx-auto border-t border-white/5 relative z-10">
         <div class="mb-16 text-center md:text-left">
-            <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold mb-4 block">Specialized Niche</span>
-            <h2 class="text-3xl md:text-5xl font-bold mb-4">Mobility AI Command Center</h2>
-            <p class="text-white/40 max-w-2xl leading-relaxed">
+            <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold mb-4 block" data-i18n="logistics:subtitle">Specialized Niche</span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="logistics:title">Mobility AI Command Center</h2>
+            <p class="text-white/40 max-w-2xl leading-relaxed" data-i18n="logistics:desc">
                 Transforming logistics with high-precision queueing theory, predictive dispatching, and agentic driver orchestration. 
                 Experience our real-time simulator below and calculate your operational ROI.
             </p>
@@ -1321,8 +1336,8 @@
     <!-- Contact Section -->
     <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
         <div class="glass-card rounded-[3rem] p-8 md:p-16 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to evolve?</h2>
-            <p class="text-white/50 mb-10">Reach out to our strategy team for a private consultation.
+            <h2 class="text-3xl md:text-5xl font-bold mb-6" data-i18n="about:title">Ready to evolve?</h2>
+            <p class="text-white/50 mb-10" data-i18n="about:subtitle">Reach out to our strategy team for a private consultation.
                 <br> Call or text us <a href="https://wa.me/62818715599"
                     class="underline hover:text-white transition-colors">+62 (0) 818 71
                     5599</a> or <a href="https://wa.me/628159715599"
@@ -1336,13 +1351,13 @@
                     Indonesia</a>
             </p>
             <form class="space-y-4">
-                <input type="email" placeholder="Business Email"
+                <input type="email" placeholder="Business Email" data-i18n="contact:formemail"
                     class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-purple-500 transition-colors">
-                <textarea placeholder="How can we help?"
+                <textarea placeholder="How can we help?" data-i18n="contact:formhelp"
                     class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-purple-500 h-32 transition-colors"></textarea>
                 <a href="https://wa.me/6282281815599" target="_blank" rel="noopener" class="block">
                     <button
-                        class="w-full bg-white text-black font-bold py-4 rounded-2xl hover:bg-orange-400 hover:text-white transition-all transform active:scale-95">Send
+                        class="w-full bg-white text-black font-bold py-4 rounded-2xl hover:bg-orange-400 hover:text-white transition-all transform active:scale-95" data-i18n="contact:sendwa">Send
                         WhatsApp</button>
                 </a>
             </form>
@@ -1354,19 +1369,19 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
             <div class="text-white/30 text-xs">
                 <a href="https://www.privacypolicygenerator.org/live.php?token=0835258388174210481835" target="_blank"
-                    class="text-white/30 text-xs">Privacy Policy</a>
+                    class="text-white/30 text-xs" data-i18n="footer:privacy">Privacy Policy</a>
                 <a href="#" id="btn-open-admin" aria-label="Manage bookings"
-                    class="text-xs text-transparent opacity-0 select-none" tabindex="-1">Manage
+                    class="text-xs text-transparent opacity-0 select-none" tabindex="-1" data-i18n="admin:managebookings">Manage
                     bookings</a>
                 <br>
                 <a href="https://www.google.com/maps/search/?api=1&query=Equity%20Tower%20SCBD%20Jakarta"
-                    target="_blank" rel="noopener" class="hover:text-white transition-colors">49th Floor Equity Tower, Kavling
+                    target="_blank" rel="noopener" class="hover:text-white transition-colors" data-i18n="footer:address">49th Floor Equity Tower, Kavling
                     52-53 SCBD, Lot 9 Jl. Jendral Sudirman<br>Senayan, Kebayoran Baru, Jakarta Selatan 12190,
                     Indonesia</a>
                 <br>
                 <br>
-                © 2026 CAST/|SOFT. All rights reserved. <br>
-                Enterprise Intelligence & Knowledge Base is a trademark of CAST/|SOFT®️. <br>
+                <span data-i18n="footer:copyright">© 2026 CAST/|SOFT. All rights reserved.</span> <br>
+                <span data-i18n="footer:trademark">Enterprise Intelligence & Knowledge Base is a trademark of CAST/|SOFT®️.</span> <br>
                 All trademarks identified by ® or ™ are registered trademarks or trademarks respectively of CAST/|SOFT®️
 
             </div>
@@ -2418,6 +2433,7 @@
                 String(new Date().getDate()).padStart(2, '0');
         })();
     </script>
+    <script src="i18n.js"></script>
 </body>
 
 </html>
