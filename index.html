@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://castasoft.vercel.app">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#121212">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CAST/|SOFT">
@@ -5248,16 +5249,23 @@ syncAll();
 }
 function openFilm(t,yt){
 if(live) return;
+if(location.protocol==='file:'){
+window.open('https://www.youtube.com/watch?v='+YT+'&t='+Math.floor(t),'_blank','noopener');
+return;
+}
 if(FILM&&!yt&&phone.matches){ openNative(t); return; }
 live=true; frame.dataset.live='1';
 try{ if(window.CASTASOFTConsent) window.CASTASOFTConsent.allowNext('media'); }catch(e){}
 frame.dataset.ytc='1';
+var web=/^https?:$/.test(location.protocol);
 var f=document.createElement('iframe');
 f.src='https://www.youtube.com/embed/'+YT+'?autoplay=1&start='+Math.floor(t)+
 '&controls=1&playsinline=1&rel=0&modestbranding=1'+
-'&iv_load_policy=3&cc_load_policy=0&enablejsapi=1';
+'&iv_load_policy=3&cc_load_policy=0&enablejsapi=1'+
+(web?'&origin='+encodeURIComponent(location.origin):'');
 f.title='How a retaining process runs through our AI advisory';
 f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen=true;
+if(web) f.referrerPolicy='strict-origin-when-cross-origin';
 frame.appendChild(f); frame.classList.add('playing'); root.classList.add('is-playing');
 syncAll();
 }
