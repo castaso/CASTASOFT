@@ -5,6 +5,7 @@ worker/
 .herenow/
 .wrangler/
 vercel-upload/
+spectup.com.html
 
 # Stale Google site-verification files for retired domains (ct.ws, xo.je).
 google*.html
