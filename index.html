@@ -125,9 +125,9 @@
 </script>
 <title>CAST/|SOFT [CASTASOFT]</title>
 
-<link rel="preload" as="image" type="image/webp" href="/assets/hero-film/alps-blue-hour-phone-poster.webp?v=838691fb" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/hero/hero-poster-phone-1080.webp" media="(max-width:760px)" fetchpriority="high">
 
-<link rel="preload" as="image" type="image/webp" href="/assets/hero-film/alps-blue-hour-desktop-poster.webp?v=b44763a9" imagesrcset="assets/webp-001-82a47ef93056.webp 1600w, assets/webp-002-dcb0abf36253.webp 2560w" imagesizes="max(100vw, 177.78vh)" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/hero/hero-poster-1280.webp" media="(min-width:761px)" fetchpriority="high">
 
 <style>/* menu button burger/cross */
 .mnbtn{display:flex;align-items:center;gap:9px;padding:0;border:0;background:0;cursor:pointer;color:inherit}.mnicon{display:flex;flex-direction:column;justify-content:center;gap:5px;width:22px;height:22px}.mnline{display:block;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .2s;transform-origin:center}.mnbtn[aria-expanded="true"] .mnline:nth-child(1){transform:translateY(7px) rotate(45deg)}.mnbtn[aria-expanded="true"] .mnline:nth-child(2){opacity:0;transform:scaleX(0)}.mnbtn[aria-expanded="true"] .mnline:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -3731,22 +3731,18 @@ pod.addEventListener('pointerleave',function(){pin.style.transform='';});
   <div class="kh-stage" id="khStage">
     <div class="kh-film" id="khFilm" aria-hidden="true">
       <picture>
-        <source media="(max-width:760px)" type="image/webp" srcset="assets/webp-009-a45a9a3c3f86.webp">
-        <source media="(max-width:760px)" srcset="assets/jpg-001-9c94218880a1.jpg">
-        <source type="image/webp" srcset="assets/webp-001-82a47ef93056.webp 1600w, assets/webp-002-dcb0abf36253.webp 2560w" sizes="max(100vw, 177.78vh)">
-        <img src="assets/jpg-002-bba4c47cde4a.jpg" alt="Snow-covered Alpine ridge and valley at blue hour" width="2560" height="1440" fetchpriority="high" decoding="async">
+        <source media="(max-width:760px)" type="image/webp" srcset="assets/hero/hero-poster-phone-1080.webp">
+        <source media="(max-width:760px)" srcset="assets/hero/hero-poster-phone-1080.webp">
+        <source type="image/webp" srcset="assets/hero/hero-poster-1280.webp">
+        <img src="assets/hero/hero-poster-1280.jpg" alt="CASTASOFT logo rendered on a circuit board processor" width="1280" height="720" fetchpriority="high" decoding="async">
       </picture>
       
       <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1">
-        <source media="(max-width:760px)" src="assets/mp4-001-1177818be05e.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
-        <source media="(max-width:760px)" src="assets/mp4-002-5d350a078a75.mp4" type='video/mp4; codecs="avc1.640032"'>
-        <source media="(min-width:2200px)" src="assets/mp4-003-d1eea888dd8c.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
-        <source src="assets/mp4-004-47c01f7d972d.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
-        <source src="assets/mp4-005-0ae858659148.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
-        <source src="assets/mp4-006-1bd364e13b7d.mp4" type='video/mp4; codecs="avc1.640032"'>
+        <source media="(max-width:760px)" src="assets/hero/CASTASOFT-hero-portrait.mp4" type="video/mp4">
+        <source src="assets/hero/CASTASOFT-hero.mp4" type="video/mp4">
       </video>
       
-      <script>(function(v){v.poster=matchMedia('(max-width:760px)').matches?'/assets/hero-film/alps-blue-hour-phone-poster.webp?v=838691fb':'/assets/hero-film/alps-blue-hour-desktop-poster-1600.webp?v=2bca306a';})(document.currentScript.previousElementSibling);</script>
+      <script>(function(v){v.poster=matchMedia('(max-width:760px)').matches?'assets/hero/hero-poster-phone-1080.webp':'assets/hero/hero-poster-1280.webp';})(document.currentScript.previousElementSibling);</script>
     </div>
     <div class="kh-scrim" aria-hidden="true"></div>
     <div class="kh-dim" id="khDim" aria-hidden="true"></div>
