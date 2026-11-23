@@ -8,28 +8,30 @@
 const WORKER_ORIGIN = 'https://castasoft-bookings.castasoft.workers.dev';
 
 export async function onRequest(context) {
-  const incoming = context.request;
-  const url = new URL(incoming.url);
-  const path = (context.params.path || '').replace(/^\/+/, '');
-  const target = WORKER_ORIGIN + '/' + path + url.search;
-
-  const headers = new Headers(incoming.headers);
-  // Let Cloudflare set the correct Host header for the Worker request.
-  headers.delete('host');
-
-  const init = {
-    method: incoming.method,
-    headers: headers,
-    redirect: 'manual'
-  };
-
-  if (incoming.method !== 'GET' && incoming.method !== 'HEAD') {
-    init.body = incoming.body;
-    // duplex is required when streaming a request body in Workers/Pages.
-    init.duplex = 'half';
-  }
-
   try {
+    const incoming = context.request;
+    const url = new URL(incoming.url);
+
+    // Derive the upstream path from the URL itself. This is robust regardless
+    // of whether the runtime exposes params.path as a string or an array.
+    // This function is mounted at /api/* (file: functions/api/[[path]].js).
+    const path = url.pathname.replace(/^\/api\/?/, '').replace(/^\/+/, '');
+    const target = WORKER_ORIGIN + '/' + path + url.search;
+
+    const headers = new Headers(incoming.headers);
+    headers.delete('host');
+
+    const init = {
+      method: incoming.method,
+      headers: headers,
+      redirect: 'manual'
+    };
+
+    if (incoming.method !== 'GET' && incoming.method !== 'HEAD') {
+      init.body = incoming.body;
+      init.duplex = 'half';
+    }
+
     const response = await fetch(target, init);
     const outHeaders = new Headers(response.headers);
     outHeaders.set('Cache-Control', 'no-store');
@@ -40,7 +42,7 @@ export async function onRequest(context) {
     });
   } catch (e) {
     return new Response(
-      JSON.stringify({ ok: false, error: 'Upstream unavailable' }),
+      JSON.stringify({ ok: false, error: 'Upstream unavailable', detail: String(e && e.message || e) }),
       { status: 502, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }
     );
   }
