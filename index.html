@@ -14,6 +14,31 @@
 <meta property="og:title" content="AI Foundry">
 <meta property="og:description" content="AI advisory and implementation">
 <meta property="og:url" content="https://castasoft.zaleavelle.com">
+<script>
+/* This static file is served on more than one hostname (e.g.
+   castasoft.zaleavelle.com and castasoft.yukreasi.id). Make every
+   self-referential URL follow the host that actually served the page so
+   each domain reports itself as canonical instead of a hardcoded one. */
+(function () {
+    var origin = location.origin || (location.protocol + '//' + location.host);
+    var base = origin + '/';
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', base);
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', base);
+    var twitterUrl = document.querySelector('meta[name="twitter:url"]');
+    if (twitterUrl) twitterUrl.setAttribute('content', base);
+    document.addEventListener('DOMContentLoaded', function () {
+        var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+        for (var i = 0; i < blocks.length; i++) {
+            var text = blocks[i].textContent;
+            if (text && text.indexOf('https://castasoft.zaleavelle.com') !== -1) {
+                blocks[i].textContent = text.replace(/https:\/\/castasoft\.zaleavelle\.com/g, origin);
+            }
+        }
+    });
+})();
+</script>
 <meta property="og:image" content="https://www.CASTASOFT.com/assets/og/default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

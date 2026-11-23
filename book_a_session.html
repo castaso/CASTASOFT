@@ -22,6 +22,20 @@
             }
         }
     </script>
+    <script>
+    /* This page is served on more than one hostname. Rewrite the JSON-LD
+       self-reference to whichever host actually served it. */
+    (function () {
+        var origin = location.origin || (location.protocol + '//' + location.host);
+        var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+        for (var i = 0; i < blocks.length; i++) {
+            var text = blocks[i].textContent;
+            if (text && text.indexOf('https://castasoft.zaleavelle.com') !== -1) {
+                blocks[i].textContent = text.replace(/https:\/\/castasoft\.zaleavelle\.com/g, origin);
+            }
+        }
+    })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
