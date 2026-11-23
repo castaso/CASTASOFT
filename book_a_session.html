@@ -650,10 +650,11 @@
                 const STORAGE_KEY = 'castasoft_bookings';
                 const HOLIDAYS_KEY = 'castasoft_holidays';
 
-                // Shared persistence API. Set baseUrl to your deployed worker URL,
-                // e.g. https://castasoft-bookings.<account>.workers.dev
+                // Shared persistence API, proxied same-origin through the Pages
+                // Function at /api/* (see functions/api/[[path]].js). Calling the
+                // Worker directly via *.workers.dev is blocked by some ISPs.
                 // When empty, bookings fall back to this browser's localStorage.
-                window.CASTASOFT_API = { baseUrl: 'https://castasoft-bookings.castasoft.workers.dev' };
+                window.CASTASOFT_API = { baseUrl: '/api' };
 
                 // Google OAuth for the admin panel. Create a client ID at
                 // console.cloud.google.com (OAuth consent screen + OAuth client ID,
