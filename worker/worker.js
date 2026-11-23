@@ -27,7 +27,7 @@
 //        - KV Namespace Binding: name must be BOOKINGS_KV
 //          (create a KV namespace first: Workers & Pages -> KV)
 //        - ALLOWED_ORIGINS (optional): comma-separated site origins, e.g.
-//          https://castasoft.vercel.app. Empty = allow any origin.
+//          https://castasoft.zaleavelle.com. Empty = allow any origin.
 //   4. Copy the worker URL (https://castasoft-bookings.<account>.workers.dev)
 //      and set it as window.CASTASOFT_API.baseUrl in index.html.
 
