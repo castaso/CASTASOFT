@@ -1,4 +1,0 @@
-# Redirect the www host to the canonical apex.
-# Cloudflare Pages supports host-based redirects with the :splat placeholder.
-https://www.castasoft.zaleavelle.com/  301  https://castasoft.zaleavelle.com/
-https://www.castasoft.zaleavelle.com/*  301  https://castasoft.zaleavelle.com/:splat
