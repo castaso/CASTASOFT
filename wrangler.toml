@@ -1,8 +1,6 @@
 # Cloudflare Pages build configuration.
 # This file is the source of truth for the Pages project's build output directory.
 # The static site lives at the repository root, so the output directory is ".".
-# Intentionally no `name` field: the Pages project name is set in the Cloudflare
-# dashboard. Declaring a name here can make Cloudflare's Git integration treat
-# the repo as a Worker (with a `npx wrangler deploy` command) instead of Pages.
+name = "castasoft"
 pages_build_output_dir = "."
 compatibility_date = "2025-08-01"
