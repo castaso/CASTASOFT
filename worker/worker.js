@@ -27,9 +27,10 @@
 //        - KV Namespace Binding: name must be BOOKINGS_KV
 //          (create a KV namespace first: Workers & Pages -> KV)
 //        - ALLOWED_ORIGINS (optional): comma-separated site origins, e.g.
-//          https://castasoft.zaleavelle.com. Empty = allow any origin.
-//   4. Copy the worker URL (https://castasoft-bookings.<account>.workers.dev)
-//      and set it as window.CASTASOFT_API.baseUrl in index.html.
+//          https://castasoft.zaleavelle.com,https://castasoft.yukreasi.id.
+//          Empty = allow any origin.
+//   4. The Worker is served at https://api.castasoft.yukreasi.id (custom
+//      domain). Set that as window.CASTASOFT_API.baseUrl in book_a_session.html.
 
 export default {
   async fetch(request, env) {
