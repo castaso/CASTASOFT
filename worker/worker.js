@@ -29,6 +29,8 @@
 //        - ALLOWED_ORIGINS (optional): comma-separated site origins, e.g.
 //          https://castasoft.zaleavelle.com,https://castasoft.yukreasi.id.
 //          Empty = allow any origin.
+//        - TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (optional SECRETS, not vars):
+//          send a Telegram message to the admin on each new booking.
 //   4. The Worker is served at https://api.castasoft.yukreasi.id (custom
 //      domain). Set that as window.CASTASOFT_API.baseUrl in book_a_session.html.
 
@@ -173,7 +175,44 @@ async function createBooking(request, env, corsHeaders) {
 
   bookings.push(booking);
   await env.BOOKINGS_KV.put(KEY, JSON.stringify(bookings));
+  try { await notifyTelegram(env, booking); } catch (e) {}
   return json({ ok: true, booking: booking }, 200, corsHeaders);
+}
+
+// Telegram booking notification, sent server-side. The bot token is a Worker
+// secret (env.TELEGRAM_BOT_TOKEN), never exposed to the browser. Optional:
+// no-op unless TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are configured.
+const TELEGRAM_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function telegramFmtTime(hh, mm) {
+  let h = parseInt(hh, 10);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return h + ':' + mm + ' ' + ampm;
+}
+
+function telegramBookingMessage(b) {
+  const d = new Date(b.date + 'T00:00:00');
+  const parts = String(b.start || '').split(':');
+  return 'New consultation booking\n\n' +
+    'Name: ' + (b.name || '-') + '\n' +
+    'Email: ' + (b.email || '-') + '\n' +
+    'WhatsApp: ' + (b.whatsapp || '-') + '\n\n' +
+    'Date: ' + TELEGRAM_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + '\n' +
+    'Time: ' + telegramFmtTime(parts[0], parts[1]) + ' (' + b.duration + ' min)\n' +
+    'Timezone: ' + (b.timezone || '-') + '\n' +
+    (b.notes ? '\nNotes: ' + b.notes : '');
+}
+
+async function notifyTelegram(env, booking) {
+  const token = String(env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(env.TELEGRAM_CHAT_ID || '').trim();
+  if (!token || !chatId) return;
+  await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'chat_id=' + encodeURIComponent(chatId) + '&text=' + encodeURIComponent(telegramBookingMessage(booking))
+  });
 }
 
 async function deleteBooking(env, id, corsHeaders) {

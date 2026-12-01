@@ -10,3 +10,8 @@ kv_namespaces = [
 ALLOWED_ORIGINS = "https://castasoft.zaleavelle.com,https://castasoft.yukreasi.id,https://castasoft.vercel.app"
 GOOGLE_CLIENT_ID = "507330631641-nvehendmjomkiks3che990ebqigubepd.apps.googleusercontent.com"
 ADMIN_EMAILS = "castasoft@gmail.com"
+
+# Optional Telegram booking notifications. Store as Worker SECRETS, not committed vars:
+#   TELEGRAM_BOT_TOKEN  (from @BotFather)
+#   TELEGRAM_CHAT_ID    (admin chat id; admin must press "Start" on the bot)
+# e.g. `npx wrangler secret put TELEGRAM_BOT_TOKEN` (or set in the Cloudflare dashboard)

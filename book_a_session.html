@@ -700,14 +700,9 @@
                 // ADMIN_EMAILS variables.
                 window.CASTASOFT_GOOGLE_CLIENT_ID = '507330631641-nvehendmjomkiks3che990ebqigubepd.apps.googleusercontent.com';
 
-                // Telegram notification config.
-                // Fill in botToken (from @BotFather) and chatId (your admin chat id,
-                // get it from @userinfobot). Your admin account must press "Start"
-                // on the bot before messages will arrive.
-                window.CASTASOFT_TELEGRAM = {
-                    botToken: '8948129181:AAG0542po-ipf9KYJZH6JET2d3t1K_lF7oU',
-                    chatId: '7670534657'
-                };
+                // Telegram booking notifications are sent server-side by the
+                // booking worker. Do NOT put a Telegram bot token in this page;
+                // configure TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID as worker secrets.
                 let bookings = [];
                 let closedDates = RULES.closedDates.slice();
 
@@ -999,7 +994,6 @@
                     };
                     saveBookingToStore(booking, function (saved) {
                         renderConfirm(saved);
-                        notifyTelegram(bookingMessage(saved));
                         inputName.value = '';
                         inputEmail.value = '';
                         inputWhatsApp.value = '';
@@ -1019,34 +1013,6 @@
                 const confirmDateLabel = document.getElementById('confirm-date-label');
                 const confirmDetailsLabel = document.getElementById('confirm-details-label');
                 const confirmWhatsAppLabel = document.getElementById('confirm-whatsapp-label');
-
-                function bookingMessage(b) {
-                    const d = new Date(b.date + 'T00:00:00');
-                    const parts = b.start.split(':');
-                    return 'New consultation booking\n\n' +
-                        'Name: ' + (b.name || '-') + '\n' +
-                        'Email: ' + (b.email || '-') + '\n' +
-                        'WhatsApp: ' + (b.whatsapp || '-') + '\n\n' +
-                        'Date: ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + '\n' +
-                        'Time: ' + fmtTime(parts[0], parts[1]) + ' (' + b.duration + ' min)\n' +
-                        'Timezone: ' + (b.timezone || '-') + '\n' +
-                        (b.notes ? '\nNotes: ' + b.notes : '');
-                }
-
-                function notifyTelegram(text) {
-                    const cfg = window.CASTASOFT_TELEGRAM;
-                    if (!cfg || !cfg.botToken || !cfg.chatId) return;
-                    if (typeof fetch !== 'function') return;
-                    try {
-                        fetch('https://api.telegram.org/bot' + cfg.botToken + '/sendMessage', {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                            body: 'chat_id=' + encodeURIComponent(cfg.chatId) + '&text=' +
-                                encodeURIComponent(text)
-                        }).catch(function () {});
-                    } catch (e) {}
-                }
 
                 function renderConfirm(b) {
                     const d = new Date(b.date + 'T00:00:00');
