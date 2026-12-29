@@ -1,6 +1,9 @@
 # Cloudflare Pages build configuration.
 # This file is the source of truth for the Pages project's build output directory.
-# The static site lives at the repository root, so the output directory is ".".
+# `/` is served by the Next.js app in `src/`, statically exported to `out/`
+# (build command `npm ci && npm run build`, set in the Cloudflare Pages project).
+# Root static pages (`booklet.html`, `book_a_session.html`, `i18n.js`, `assets/`)
+# are copied into `out/` by `scripts/copy-static.mjs` after `next build`.
 name = "castasoft"
-pages_build_output_dir = "."
+pages_build_output_dir = "out"
 compatibility_date = "2025-08-01"

@@ -2,3 +2,8 @@
 .herenow/
 vercel-upload/
 spectup.com.html
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.unlazy-hook-state.json
