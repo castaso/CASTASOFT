@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import HeroCanvasStage, { HeroStageController } from './HeroCanvasStage';
 import AtmosphericOptics from './AtmosphericOptics';
@@ -13,7 +13,6 @@ export default function HeroSection() {
   const stageControllerRef = useRef<HeroStageController | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [labEntered, setLabEntered] = useState(false);
 
   // Choreographed GSAP entrance animation
   useEffect(() => {
@@ -41,12 +40,6 @@ export default function HeroSection() {
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
-
-  const handleEnterLab = useCallback(() => {
-    stageControllerRef.current?.triggerLabPulse();
-    setLabEntered(true);
-    window.setTimeout(() => setLabEntered(false), 1600);
   }, []);
 
   return (
@@ -114,16 +107,15 @@ export default function HeroSection() {
 
         {/* Bottom-Center CTA Overlaid Directly Across Figure Lower Chest */}
         <div className="hero-chrome pointer-events-auto absolute bottom-[6.2vh] left-1/2 -translate-x-1/2">
-          <button
-            type="button"
-            onClick={handleEnterLab}
+          <a
+            href={`${basePath}/booklet.html`}
             className="group relative flex flex-col items-center px-3 py-1 focus:outline-none"
           >
             <span className="font-serif text-[clamp(18px,1.82vw,29px)] italic tracking-[0.01em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:-translate-y-0.5">
-              {labEntered ? 'Entering lab…' : 'Enter the lab'}
+              Enter the lab
             </span>
             <span className="mt-[6px] block h-[1px] w-[112%] bg-white/90 transition-all duration-300 group-hover:w-[126%] group-hover:bg-white" />
-          </button>
+          </a>
         </div>
 
         {/* Bottom-Right Scroll Cue + Vertical Hairline Divider */}
