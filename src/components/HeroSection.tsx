@@ -75,11 +75,17 @@ export default function HeroSection() {
       {/* LAYER 5: Minimalist Editorial UI Chrome */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between px-[3.8vw] pt-[3.9vh]">
         <a
-          href="#top"
-          onClick={(e) => e.preventDefault()}
-          className="hero-chrome pointer-events-auto font-wordmark text-[clamp(17px,1.72vw,27px)] font-medium tracking-[0.36em] text-[#161920] transition-opacity duration-300 hover:opacity-70"
+          href="/booklet.html"
+          aria-label="CASTASOFT"
+          className="hero-chrome pointer-events-auto text-[#161920] transition-opacity duration-300 hover:opacity-70"
         >
-          EPOCH
+          <img
+            src="/assets/wordmark.svg"
+            alt="CASTASOFT"
+            width={689.31104}
+            height={107.61072}
+            className="h-auto w-[clamp(120px,16vw,230px)]"
+          />
         </a>
 
         <button
