@@ -5,6 +5,10 @@ import gsap from 'gsap';
 import HeroCanvasStage, { HeroStageController } from './HeroCanvasStage';
 import AtmosphericOptics from './AtmosphericOptics';
 
+// Matches next.config.mjs: set by the GitHub Pages workflow (e.g. "/CASTASOFT"),
+// empty on Cloudflare Pages / root domains. Inlined at build time.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export default function HeroSection() {
   const stageControllerRef = useRef<HeroStageController | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -75,12 +79,12 @@ export default function HeroSection() {
       {/* LAYER 5: Minimalist Editorial UI Chrome */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between px-[3.8vw] pt-[3.9vh]">
         <a
-          href="/booklet.html"
+          href={`${basePath}/booklet.html`}
           aria-label="CASTASOFT"
           className="hero-chrome pointer-events-auto text-[#161920] transition-opacity duration-300 hover:opacity-70"
         >
           <img
-            src="/assets/wordmark.svg"
+            src={`${basePath}/assets/wordmark.svg`}
             alt="CASTASOFT"
             width={689.31104}
             height={107.61072}
