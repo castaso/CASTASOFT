@@ -185,7 +185,9 @@ export const SIM_VELOCITY_FRAG = /* glsl */ `
     );
     vec3 idleCurl = curlNoise(flowSamplePos);
 
-    float idleAmp = mix(0.0085, 0.048, isHalo) * (0.7 + 0.6 * seed);
+    // Keep subtle idle curl ultra-refined on the face so delicate nose/lips/jawline stay crisp & pretty!
+    float faceCrispness = mix(1.0, 0.42, smoothstep(0.55, 0.95, headWeight) * (1.0 - isHalo));
+    float idleAmp = mix(0.0075, 0.044, isHalo) * faceCrispness * (0.7 + 0.6 * seed);
     vec3 organicTarget = targetPos + idleCurl * idleAmp;
     if (isHalo > 0.5) {
       float drift = sin(uTime * (0.65 + seed * 0.85) + seed * 6.2831);

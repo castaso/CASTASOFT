@@ -22,14 +22,15 @@ interface HeroCanvasStageProps {
   onReady?: () => void;
 }
 
-// Exact bust placement & proportions matching reference image
-const BUST_POS = new THREE.Vector3(0.01, 0.82, 2.24);
-const BUST_SCALE = 0.77;
+// Exact bust placement & proportions showcasing the pretty 3/4 facial profile,
+// proportional swan neck, voluptuous bust, slender hourglass waist & sweeping hips
+const BUST_POS = new THREE.Vector3(0.01, 0.93, 2.22);
+const BUST_SCALE = 0.72;
 
-// Iconic resting pose matching the reference image (3/4 profile facing viewer-left)
-const REST_HEAD_YAW = 0.48;
-const REST_HEAD_PITCH = -0.06;
-const REST_TORSO_YAW = 0.30;
+// Graceful feminine 3/4 profile pose (clearly reveals pretty nose/lips/chin profile & hourglass curves!)
+const REST_HEAD_YAW = 0.56;
+const REST_HEAD_PITCH = -0.03;
+const REST_TORSO_YAW = 0.32;
 const REST_TORSO_PITCH = 0.0;
 
 // Camera matching 1-point architectural lab perspective
@@ -278,8 +279,8 @@ export default function HeroCanvasStage({
     particleGeo.setAttribute('aRefUv', new THREE.BufferAttribute(refUvs, 2));
 
     const computePointSizeBase = (viewHeight: number) => {
-      // Crisp, densely packed liquid-metal droplets scaling cleanly across resolutions
-      return Math.max(10.0, Math.min(18.0, (viewHeight / 900) * 14.0));
+      // Crisp, densely packed velvety liquid-metal droplets scaling cleanly across resolutions
+      return Math.max(10.8, Math.min(19.0, (viewHeight / 900) * 15.0));
     };
 
     const renderUniforms = {
