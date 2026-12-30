@@ -134,22 +134,30 @@ export default function HeroSection() {
           className="absolute right-[3.8vw] top-[10.5vh] z-50 w-64 rounded-sm border border-white/60 bg-white/75 p-6 shadow-[0_20px_50px_rgba(18,24,38,0.12)] backdrop-blur-xl"
         >
           <ul className="space-y-3 font-serif text-lg italic text-[#161920]">
-            {['Research Lab', 'Systems Architecture', 'Neural Models', 'Publications', 'Contact'].map(
-              (item) => (
-                <li key={item}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
+            {[
+              { label: 'Research Lab' },
+              { label: 'Systems Architecture' },
+              { label: 'Neural Models' },
+              { label: 'Publications' },
+              { label: 'Profile', href: `${basePath}/booklet.html` },
+            ].map(({ label, href }) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (href) {
+                      window.location.assign(href);
+                    } else {
                       stageControllerRef.current?.triggerLabPulse();
-                    }}
-                    className="w-full text-left transition-colors duration-200 hover:text-[#242982]"
-                  >
-                    {item}
-                  </button>
-                </li>
-              )
-            )}
+                    }
+                  }}
+                  className="w-full text-left transition-colors duration-200 hover:text-[#242982]"
+                >
+                  {label}
+                </button>
+              </li>
+            ))}
           </ul>
         </nav>
       )}
