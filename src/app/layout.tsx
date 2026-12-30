@@ -32,7 +32,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: 'EPOCH — Enterprise Intelligence',
+  title: 'CASTASOFT - Enterprise Intelligence',
   description: 'Architecting the future. Navigate the systems of tomorrow.',
 };
 
